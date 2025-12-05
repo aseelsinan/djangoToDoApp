@@ -1,0 +1,35 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تسجيل الدخول</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+  <!-- رأس الصفحة -->
+  <header class="container">
+    <h2 style="text-align: center;">تسجيل الدخول إلى حسابك</h2>
+  </header>
+
+  <!-- نموذج تسجيل الدخول -->
+  <section class="container">
+    <form action="{% url 'login' %}" method="POST">
+      {% csrf_token %}
+
+      <input type="text" name="username" placeholder="اسم المستخدم" required>
+      <input type="password" name="password" placeholder="كلمة المرور" required>
+
+      <button type="submit">تسجيل الدخول</button>
+    </form>
+
+    <div style="margin-top: 20px; text-align: center;">
+      <p>ليس لديك حساب؟ <a href="{% url 'signup' %}">إنشاء حساب جديد</a></p>
+    </div>
+  </section>
+
+  
+</body>
+</html>

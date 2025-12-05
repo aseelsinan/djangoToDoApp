@@ -1,0 +1,35 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تعديل المهمة</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+  <!-- رأس الصفحة -->
+  <header class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h2>مرحبًا، {{ user.username }} 👋</h2>
+      <a href="{% url 'logout' %}" class="button" style="background-color: #e74c3c;">تسجيل الخروج</a>
+    </div>
+  </header>
+
+  <!-- نموذج تعديل المهمة -->
+  <section class="container">
+    <h3>تعديل المهمة</h3>
+
+    <form  method="POST">
+      {% csrf_token %}
+      <input type="text" name="task" value="{{ task.title }}" required>
+      <button type="submit">حفظ التعديلات</button>
+    </form>
+
+    <div style="margin-top: 20px;">
+      <a href="{% url 'todo' %}" class="button" style="background-color: #7f8c8d;">العودة للقائمة</a>
+    </div>
+  </section>
+
+</body>
+</html>

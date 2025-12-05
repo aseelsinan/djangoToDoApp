@@ -1,0 +1,51 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>مهامي اليومية</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+  <!-- رأس الصفحة -->
+  <header class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h2>مرحبًا، {{ user.username }} 👋</h2>
+      <a href="{% url 'logout' %}" class="button" style="background-color: #e74c3c;">تسجيل الخروج</a>
+    </div>
+  </header>
+
+  <!-- نموذج إضافة مهمة -->
+  <section class="container">
+    <h3>أضف مهمة جديدة</h3>
+    <form  method="POST">
+      {% csrf_token %}
+      <input type="text" name="task" placeholder="اكتب المهمة هنا..." required>
+      <button type="submit">إضافة المهمة</button>
+    </form>
+  </section>
+
+  <!-- قائمة المهام -->
+  <section class="container">
+    <h3>قائمة المهام</h3>
+
+    {% if tasks %}
+      <ul class="task-list">
+        {% for task in tasks %}
+          <li class="task-item {% if task.completed %}completed{% endif %}">
+            <span>{{ task.task_tittle }}</span>
+            <div>
+              <a href="{% url 'edit-task' task.task_id %}" class="button" style="background-color: #f1c40f;">تعديل</a>
+              <a href="{% url 'delete-task' task.task_id %}" class="button" style="background-color: #e74c3c;">حذف</a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p style="text-align: center; color: #888;">لا توجد مهام بعد.</p>
+    {% endif %}
+  </section>
+
+</body>
+</html>

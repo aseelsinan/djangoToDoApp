@@ -1,0 +1,36 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>إنشاء حساب جديد</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+
+  <!-- رأس الصفحة -->
+  <header class="container">
+    <h2 style="text-align: center;">إنشاء حساب جديد</h2>
+  </header>
+
+  <!-- نموذج التسجيل -->
+  <section class="container">
+    <form action="{% url 'signup' %}" method="POST">
+      {% csrf_token %}
+
+      <input type="text" name="username" placeholder="اسم المستخدم" required>
+      <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+      <input type="password" name="password1" placeholder="كلمة المرور" required>
+      <input type="password" name="password2" placeholder="تأكيد كلمة المرور" required>
+
+      <button type="submit">إنشاء الحساب</button>
+    </form>
+
+    <div style="margin-top: 20px; text-align: center;">
+      <p>هل لديك حساب؟ <a href="{% url 'login' %}">تسجيل الدخول</a></p>
+    </div>
+  </section>
+
+</body>
+</html>
